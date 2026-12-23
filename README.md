@@ -1,68 +1,44 @@
-# Interactive 3D Particle System
+# 3D Particle System
 
-A real-time, interactive 3D particle simulation controlled by hand gestures. This project combines **Three.js** for high-performance 3D rendering with **MediaPipe Hands** for computer vision-based hand tracking.
+**Move 3,000 glowing particles with your bare hands.** Your webcam tracks your hands and the particles react in 3D. No mouse, no controller.
 
-## 🌟 Features
+**[Try it live](https://bhavishyasingla1.github.io/particle-system/)** (needs a webcam)
 
-*   **3D Particle Engine**: Renders 3,000+ interactive particles with organic, "breathing" idle animations.
-*   **Hand Tracking**: Uses your webcam to track hand positions and landmarks in real-time.
-*   **Physics-Based Interactions**:
-    *   **Repulsion/Attraction**: Open your hand to repel particles; close it to attract them.
-    *   **Wake/Drag**: Move your hand quickly to create a wake effect, dragging particles along with your movement.
-    *   **Expansion**: Use two hands to expand or contract the entire particle sphere (like zooming in/out).
-*   **Dynamic Visuals**: Particle colors and sizes shift dynamically based on interaction states (speed, hand openness).
+![A cloud of blue particles with the webcam view in the corner](docs/screenshots/particles.jpg)
 
-## 🛠️ Technologies Used
+## Controls
 
-*   **[Three.js](https://threejs.org/)**: 3D library for WebGL rendering.
-*   **[MediaPipe Hands](https://developers.google.com/mediapipe/solutions/vision/hand_landmarker)**: Machine learning solution for high-fidelity hand and finger tracking.
-*   **HTML5/CSS3**: Structure and styling for the overlay UI.
-*   **Vanilla JavaScript**: Core application logic.
+| Do this | What happens |
+|---|---|
+| Move one hand through the cloud | Particles scatter around your hand |
+| Open palm | Pushes particles away |
+| Closed fist | Pulls particles in |
+| Move your hand fast | Drags a trail of particles behind it |
+| Two hands, closer or further apart | Shrinks or grows the whole cloud |
 
-## 🚀 Getting Started
+## Run it on your computer
 
-### Prerequisites
+Browsers only allow the camera on `https` or `localhost`, so start a small local server instead of double-clicking the file:
 
-*   A modern web browser (Chrome, Firefox, Edge, Safari) that supports WebGL and camera access.
-*   A webcam.
+```bash
+git clone https://github.com/bhavishyasingla1/particle-system.git
+cd particle-system
+python3 -m http.server 8000
+```
 
-### Installation & Usage
+Open `http://localhost:8000` and allow the camera.
 
-1.  **Clone or Download** the repository to your local machine.
-2.  **Serve the files**: Due to browser security restrictions on camera access and module loading, you **cannot** simply open `index.html` directly from your file system (`file://`). You must serve it via a local web server.
+## How it works
 
-    **Using Python (easiest):**
-    ```bash
-    # Run this command in the project directory
-    python3 -m http.server
-    ```
-    Then open `http://localhost:8000` in your browser.
+- **[Three.js](https://threejs.org/)** draws the 3,000 particles in 3D.
+- **[MediaPipe Hands](https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker)** finds the points of your hand in the camera picture.
+- [`main.js`](main.js) turns hand position, speed and openness into forces on each particle.
+- Colour and size change with speed, so fast movement looks brighter.
 
-    **Using VS Code Live Server:**
-    *   Install the "Live Server" extension.
-    *   Right-click `index.html` and select "Open with Live Server".
+## Privacy
 
-3.  **Allow Camera Access**: When prompted by the browser, allow access to your webcam.
+The camera is only used inside your browser. No video is uploaded or saved.
 
-## ✋ Controls & Gestures
+---
 
-| Gesture | Action | Description |
-| :--- | :--- | :--- |
-| **One Hand Move** | **Interact** | Move your hand through the cloud to disrupt particles. They react to your hand's position and velocity. |
-| **Open Palm** | **Repel** | Keep your fingers open (flat palm) to push particles away (Force Field effect). |
-| **Closed Fist** | **Attract** | Close your fingers (make a fist) to pull particles towards your hand (Gravity Well effect). |
-| **Two Hands** | **Resize** | Move two hands apart to **expand** the particle sphere. Move them together to **contract** it. |
-| **Hand Open/Close** | **Color** | The openness of your hand also dynamically shifts the hue of the particles. |
-
-## ⚙️ Customization
-
-You can tweak the simulation parameters in `main.js`:
-
-*   **`PARTICLE_COUNT`**: Adjust the number of particles (default: 3000).
-*   **`interactionRadius`**: Change how far the hand influence reaches (default: 500).
-*   **`power`**: Adjust the strength of the attraction/repulsion force (default: 15).
-*   **`spring`**: Control how quickly particles return to their original idle positions (stiffness).
-
-## 📝 License
-
-This project is open-source and available for personal and educational use.
+Made by [Bhavishya Singla](https://bhavishyasingla.com). I build things with AI and show you how. [GitHub](https://github.com/bhavishyasingla1) · [LinkedIn](https://www.linkedin.com/in/bhavishyasingla1/)
